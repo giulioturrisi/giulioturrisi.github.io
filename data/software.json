@@ -8,14 +8,14 @@
   {
     "name": "iit-DLSLab/sim2real-robot-identification",
     "url": "https://github.com/iit-DLSLab/sim2real-robot-identification",
-    "description": "A joints calibration routine for quadrupeds and manipulators to facilitate sim-to-real transfer from isaaclab and mujoco to real robots",
-    "stars": 169
+    "description": "A system identification routine for quadrupeds and manipulators to facilitate sim-to-real transfer from isaaclab and mujoco to real robots",
+    "stars": 171
   },
   {
     "name": "iit-DLSLab/basic-locomotion-isaaclab",
     "url": "https://github.com/iit-DLSLab/basic-locomotion-isaaclab",
     "description": "An IsaacLab env for basic quadrupedal locomotion tasks, with support for multiple quadruped robots, sim-to-sim, and sim-to-real pipelines",
-    "stars": 150
+    "stars": 152
   },
   {
     "name": "iit-DLSLab/gym-quadruped",
@@ -26,13 +26,13 @@
   {
     "name": "iit-DLSLab/locomanipulation-teleop-isaaclab",
     "url": "https://github.com/iit-DLSLab/locomanipulation-teleop-isaaclab",
-    "description": "An IsaacLab DirectEnv for performing teleoperation with Unitree Go2/A2 + AgileX Piper, with support for sim-to-sim and sim-to-real pipelines",
-    "stars": 41
+    "description": "An IsaacLab env for performing teleoperation with Unitree Go2/A2 + AgileX Piper, with support for sim-to-sim and sim-to-real pipelines",
+    "stars": 42
   },
   {
     "name": "iit-DLSLab/fault-locomotion-isaaclab",
     "url": "https://github.com/iit-DLSLab/fault-locomotion-isaaclab",
     "description": "An IsaacLab env for quadrupedal locomotion under motor failures, with support for multiple quadruped robots, sim-to-sim, and sim-to-real pipelines",
-    "stars": 40
+    "stars": 41
   }
 ]
