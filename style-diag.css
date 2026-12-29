@@ -2,7 +2,7 @@
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 8px; background: #fff; color: #000; font: 13px/1.4 Verdana, Arial, sans-serif; overflow-wrap: break-word; }
-a { color: #0000ee; text-decoration: underline; }
+a { color: #0000ee; text-decoration: none; }
 a:visited { color: #800080; }
 a:focus-visible { outline: 2px solid #0000af; outline-offset: 3px; }
 .profile { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px; align-items: start; }
@@ -16,9 +16,10 @@ p { margin: 0 0 16px; }
 .email, .email a, .email a:visited { color: #c00000; }
 .email { margin-bottom: 16px; }
 .contacts { margin-bottom: 0; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 10px 36px; margin-top: 10px; padding: 20px 0; border-top: 2px groove #ddd; border-bottom: 2px groove #ddd; font-size: 18px; font-weight: bold; }
+.site-header { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 2px groove #ddd; }
 h2 { margin: 10px 0 16px; color: #0000af; font-size: 15px; line-height: 1.4; }
-h3 { font-size: 13px; margin: 0 0 4px; }
+h3 { font-size: 13px; font-weight: normal; margin: 0 0 4px; }
+strong, b { font-weight: normal; }
 .section-body { margin: 0 32px 20px; }
 main > section + section { border-top: 2px groove #ddd; }
 .projects { padding-left: 20px; }
@@ -34,7 +35,6 @@ main > section + section { border-top: 2px groove #ddd; }
   .profile { grid-template-columns: 130px minmax(0, 1fr); gap: 12px; }
   .portrait { width: 130px; height: auto; }
   h1 { font-size: 22px; margin-bottom: 12px; }
-  .site-header nav { gap: 12px 22px; padding: 16px 0; font-size: 16px; }
   .section-body { margin-left: 16px; margin-right: 8px; }
 }
 @media (max-width: 360px) {
