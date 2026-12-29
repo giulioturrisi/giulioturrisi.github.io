@@ -3,17 +3,16 @@
 * { box-sizing: border-box; }
 body { margin: 8px; background: #fff; color: #000; font: 13px/1.4 Verdana, Arial, sans-serif; overflow-wrap: break-word; }
 a { color: #0000ee; text-decoration: none; }
-a:visited { color: #800080; }
 a:focus-visible { outline: 2px solid #0000af; outline-offset: 3px; }
 .profile { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px; align-items: start; }
 .portrait-link { display: block; }
 .portrait { display: block; width: 210px; height: 194px; object-fit: cover; }
 .profile-details { min-width: 0; }
 h1 { margin: 0 0 20px; font-size: 24px; line-height: 1.2; }
-.site-title, .site-title:visited { color: #0000af; text-decoration: none; }
+.site-title { color: #0000af; text-decoration: none; }
 p { margin: 0 0 16px; }
 .affiliation { margin-bottom: 16px; }
-.email, .email a, .email a:visited { color: #c00000; }
+.email, .email a { color: #c00000; }
 .email { margin-bottom: 16px; }
 .contacts { margin-bottom: 0; }
 .site-header { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 2px groove #ddd; }
