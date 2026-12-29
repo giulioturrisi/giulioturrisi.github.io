@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - name: Test Scholar parsing
         run: python3 -m unittest discover -s scripts -p 'test_update_publications.py'
-      - name: Fetch ten most recent publications
+      - name: Fetch most recent publications
         run: python3 scripts/update_publications.py
       - name: Save updated publication data
         run: |

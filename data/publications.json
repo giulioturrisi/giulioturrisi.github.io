@@ -40,33 +40,5 @@
     "venue": "arXiv preprint arXiv:2606.25965, 2026",
     "year": 2026,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yt9v8skAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=yt9v8skAAAAJ:2P1L_qKh6hAC"
-  },
-  {
-    "title": "MPX: Model Predictive Control in JAX",
-    "authors": "L Amatucci, G Turrisi, V Barasuol, C Semini",
-    "venue": "ICRA Workshop on Frontiers of Optimization for Robotics, 2nd Edition, 2026",
-    "year": 2026,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yt9v8skAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=yt9v8skAAAAJ:3s1wT3WcHBgC"
-  },
-  {
-    "title": "Morphologically equivariant flow matching for bimanual mobile manipulation",
-    "authors": "M Siebenborn, DO Apraez, S Lueth, G Turrisi, M Pontil, C Semini, ...",
-    "venue": "ICRA Workshop in Geometry in the Age of Data-Driven Robotics, 2026",
-    "year": 2026,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yt9v8skAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=yt9v8skAAAAJ:SeFeTyx0c_EC"
-  },
-  {
-    "title": "BinWalker: Development and field evaluation of a quadruped manipulator platform for sustainable litter collection",
-    "authors": "G Turrisi, A Bratta, G Minelli, GF Abati, AH Rad, JCV Soares, C Semini",
-    "venue": "2026 IEEE/ASME International Conference on Advanced Intelligent Mechatronics …, 2026",
-    "year": 2026,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yt9v8skAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=yt9v8skAAAAJ:vV6vV6tmYwMC"
-  },
-  {
-    "title": "Proprioceptive image: An image representation of proprioceptive data from quadruped robots for contact estimation learning",
-    "authors": "GF Abati, JCV Soares, G Turrisi, V Barasuol, C Semini",
-    "venue": "2026 IEEE International Conference on on Robotics and Automation (ICRA), 2026",
-    "year": 2026,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yt9v8skAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=yt9v8skAAAAJ:BqipwSGYUEgC"
   }
 ]

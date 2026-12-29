@@ -12,11 +12,11 @@ def row(i, year=2026):
 
 
 class PublicationTests(unittest.TestCase):
-    def test_keeps_scholar_order_and_ten_unique(self):
-        html = row(0) + row(0) + ''.join(row(i, 2026 if i < 6 else 2025) for i in range(1, 12))
+    def test_keeps_scholar_order_and_limits_unique(self):
+        html = row(0) + row(0) + ''.join(row(i, 2026 if i < 3 else 2025) for i in range(1, 12))
         papers = pub.parse_publications(html)
-        self.assertEqual(len(papers), 10)
-        self.assertEqual([p['title'][0] for p in papers], [chr(90-i) for i in range(10)])
+        self.assertEqual(len(papers), 6)
+        self.assertEqual([p['title'][0] for p in papers], [chr(90-i) for i in range(6)])
         self.assertEqual(papers[0]['venue'], 'Journal , 2026')
         self.assertIn('&amp;', pub.render(papers))
 
@@ -30,7 +30,7 @@ class PublicationTests(unittest.TestCase):
         updated = pub.update_page(page, papers)
         self.assertTrue(updated.startswith('biography'+pub.START))
         self.assertTrue(updated.endswith(pub.END+'videos'))
-        self.assertEqual(updated.count('<li>'),10)
+        self.assertEqual(updated.count('<li>'),6)
         self.assertEqual(updated,pub.update_page(updated,papers))
 
     def test_saved_browser_page_updates_without_fetching(self):
@@ -40,8 +40,8 @@ class PublicationTests(unittest.TestCase):
             (root/'index.html').write_text('bio'+pub.START+'old'+pub.END+'videos')
             with patch.object(pub,'ROOT',root), patch('sys.argv',['update_publications.py','--from-file',str(saved)]), patch.object(pub.urllib.request,'urlopen',side_effect=AssertionError('must not fetch')):
                 pub.main()
-            self.assertEqual(len(pub.json.loads((root/'data/publications.json').read_text())),10)
-            self.assertEqual((root/'index.html').read_text().count('<li>'),10)
+            self.assertEqual(len(pub.json.loads((root/'data/publications.json').read_text())),6)
+            self.assertEqual((root/'index.html').read_text().count('<li>'),6)
 
     def test_saved_page_sorted_by_citations_explains_fix(self):
         with TemporaryDirectory() as directory:

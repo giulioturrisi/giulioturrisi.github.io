@@ -1,4 +1,4 @@
-"""Fetch Scholar's ten latest publications in its chronological ordering."""
+"""Fetch Scholar's latest publications in its chronological ordering."""
 import argparse
 from html import escape
 from html.parser import HTMLParser
@@ -10,6 +10,7 @@ from urllib.parse import urljoin, urlsplit, parse_qs
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'https://scholar.google.com/citations?user=yt9v8skAAAAJ&hl=en&sortby=pubdate&pagesize=100'
+COUNT = 6
 START = '<!-- publications:start -->'
 END = '<!-- publications:end -->'
 
@@ -82,10 +83,10 @@ def parse_publications(html):
         papers.append({'title': row['title'], 'authors': row['details'][0],
                        'venue': row['details'][1], 'year': int(row['year']),
                        'url': row['url']})
-        if len(papers) == 10:
+        if len(papers) == COUNT:
             break
-    if len(papers) != 10:
-        raise ValueError('Scholar did not return ten valid publications (possibly blocked). Existing list preserved.')
+    if len(papers) != COUNT:
+        raise ValueError(f'Scholar did not return {COUNT} valid publications (possibly blocked). Existing list preserved.')
     # Do not sort titles or citations: preserve Scholar's pubdate order within a year.
     if any(a['year'] < b['year'] for a, b in zip(papers, papers[1:])):
         raise ValueError('Scholar returned a non-chronological list.')
@@ -93,8 +94,8 @@ def parse_publications(html):
 
 
 def render(papers):
-    if len(papers) != 10:
-        raise ValueError('Expected ten publications.')
+    if len(papers) != COUNT:
+        raise ValueError(f'Expected {COUNT} publications.')
     return '<ol class="publications">\n' + '\n'.join(
         f'<li><a href="{escape(p["url"], quote=True)}"><strong>{escape(p["title"])}</strong></a><br>'
         f'{escape(p["authors"])}<br><em>{escape(p["venue"])}</em></li>' for p in papers
@@ -133,7 +134,7 @@ def main():
         data.parent.mkdir(exist_ok=True)
         data.write_text(json.dumps(papers, ensure_ascii=False, indent=2) + '\n')
     page.write_text(updated)
-    print('Rendered ten publications in Scholar publication-date order (newest first).')
+    print(f'Rendered {COUNT} publications in Scholar publication-date order (newest first).')
 
 
 if __name__ == '__main__':

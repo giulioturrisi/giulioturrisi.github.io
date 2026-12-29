@@ -14,7 +14,7 @@ Open http://localhost:8000.
 
 - `index.html`: single-page site with Bio sketch, Research, Teaching, Software, and Videos. The `profile-bio`, `publications`, and `latest-videos` marker blocks are generated; keep manual edits outside them.
 - `research/`, `teaching/`, `repositories/`, `videos/`: redirects to the corresponding homepage sections.
-- `data/publications.json`: ten latest publications from Scholar, in publication-date order.
+- `data/publications.json`: six latest publications from Scholar, in publication-date order.
 - `scripts/update_publications.py`: fetches and renders Scholar publications; `--render-only` uses the saved data without accessing Scholar.
 - `scripts/update_bio.py`: synchronizes the biography from `giulioturrisi/giulioturrisi`, branch `master`. Markdown formatting and links are rendered; the `Contact:` and `Other sites:` lines are omitted because contacts are already beside the photo. Install `scripts/requirements.txt`, then run `python3 scripts/update_bio.py` to refresh locally.
 - `scripts/update_videos.py`: refreshes the generated video section from the public YouTube playlist feed, without an API key. Run with `python3 scripts/update_videos.py`.
@@ -40,7 +40,7 @@ This branch uses a separate `style-diag.css` stylesheet with page-relative URLs 
 
 ## Weekly Scholar synchronization
 
-`publications.yml` runs every Monday at 06:41 UTC, or manually, on `main`/`master`. It fetches the public Scholar profile with `sortby=pubdate`, keeps the first ten unique papers, and preserves Scholar's ordering within each year. This is publication recency, never citation count. The public list supplies years rather than exact dates, so the renderer does not invent day/month values.
+`publications.yml` runs every Monday at 06:41 UTC, or manually, on `main`/`master`. It fetches the public Scholar profile with `sortby=pubdate`, keeps the first six unique papers, and preserves Scholar's ordering within each year. This is publication recency, never citation count. The public list supplies years rather than exact dates, so the renderer does not invent day/month values.
 
 On success, the workflow commits changed publication data. A `workflow_run` trigger then deploys Pages from the updated branch (bot commits alone do not trigger push workflows). Every regular Pages build also renders the saved publications, so the weekly bio/video updates preserve the latest weekly papers. If Scholar blocks access, returns a CAPTCHA, or changes its markup, the refresh fails without overwriting saved data; existing publications remain available. No API key or anti-bot bypass is used.
 
