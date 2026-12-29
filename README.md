@@ -14,6 +14,7 @@ Open http://localhost:8000.
 
 - `index.html`: single-page site with Bio sketch, Research, Teaching, Software, and Videos. The `profile-bio`, `publications`, and `latest-videos` marker blocks are generated; keep manual edits outside them.
 - `research/`, `teaching/`, `repositories/`, `videos/`: redirects to the corresponding homepage sections.
+- `teaching/<course>/`: hand-written course pages (syllabus, slides, videos, notebooks), linked from the Teaching section; `teaching/older-courses/` is still empty.
 - `data/publications.json`: six latest publications from Scholar, in publication-date order.
 - `scripts/update_publications.py`: fetches and renders Scholar publications; `--render-only` uses the saved data without accessing Scholar.
 - `scripts/update_bio.py`: synchronizes the biography from `giulioturrisi/giulioturrisi`, branch `master`. Markdown formatting and links are rendered; the `Contact:` and `Other sites:` lines are omitted because contacts are already beside the photo. Install `scripts/requirements.txt`, then run `python3 scripts/update_bio.py` to refresh locally.
@@ -44,7 +45,7 @@ This branch uses a separate `style-diag.css` stylesheet with page-relative URLs 
 
 On success, the workflow commits changed publication data. A `workflow_run` trigger then deploys Pages from the updated branch (bot commits alone do not trigger push workflows). Every regular Pages build also renders the saved publications, so the weekly bio/video updates preserve the latest weekly papers. If Scholar blocks access, returns a CAPTCHA, or changes its markup, the refresh fails without overwriting saved data; existing publications remain available. No API key or anti-bot bypass is used.
 
-The five latest research videos appear as small players in one horizontal, scrollable row. Teaching retains its existing TODO until course information is added.
+The five latest research videos appear as small players in one horizontal, scrollable row. Teaching is edited by hand in `index.html`.
 
 The tab icon is `images/favicon-robot.svg`, a vector recreation of the supplied robotic-arm reference. Profile links use local Simple Icons assets in `images/icons/` with their CC0 license included.
 

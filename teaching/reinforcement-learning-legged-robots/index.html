@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reinforcement Learning for Legged Robots: syllabus, slides, videos and notebooks.">
+  <title>Reinforcement Learning for Legged Robots · Giulio Turrisi</title>
+  <link rel="icon" href="/images/favicon-robot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style-diag.css?v=teaching-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="course-header">
+    <h1>Reinforcement Learning for Legged Robots</h1>
+    <p class="course-author"><a href="/">Giulio Turrisi</a></p>
+    <p>Dynamic Legged Systems lab<br>
+    Istituto Italiano di Tecnologia</p>
+  </header>
+<main id="main">
+<section aria-labelledby="info-title">
+<h2 id="info-title">General information</h2>
+<div class="section-body">
+<table class="course-info">
+<tr><th scope="row">school</th><td><a href="https://github.com/idra-lab/where_summer_school">International Summer School on Legged Robots 2026</a></td></tr>
+<tr><th scope="row">dates</th><td>24 and 25 September 2026</td></tr>
+<tr><th scope="row">e-mail</th><td><a href="mailto:turrisigiulio@gmail.com">turrisigiulio@gmail.com</a></td></tr>
+<tr><th scope="row">recordings</th><td><a href="https://www.youtube.com/playlist?list=PLYP7Cs8QY-gE">YouTube playlist</a></td></tr>
+</table>
+</div>
+</section>
+<section aria-labelledby="objectives-title">
+<h2 id="objectives-title">Objectives</h2>
+<div class="section-body">
+<p>The course introduces reinforcement learning starting from tabular methods, moves to neural network policies and PPO, and then shows how these tools are used in practice to train locomotion policies in simulation and transfer them to real legged robots.</p>
+</div>
+</section>
+<section aria-labelledby="syllabus-title">
+<h2 id="syllabus-title">Syllabus</h2>
+<div class="section-body">
+<h3 class="lecture">Lecture 1: From tabular to neural networks (<a href="https://github.com/idra-lab/where_summer_school/blob/main/slides/thursday/afternoon/reinforcement_learning_1_Turrisi.pdf">slides</a>, <a href="https://www.youtube.com/watch?v=TosMRAd6Daw">video</a>)</h3>
+<ul>
+<li>Introduction: motivation, highlights, definition of reinforcement learning</li>
+<li>Problem definition: Markov Decision Processes</li>
+<li>Tabular methods: value function and Value Iteration, Q-function and Q-Iteration</li>
+<li>Tabular methods: Q-Learning, exploration, curse of dimensionality</li>
+<li>Function approximation: neural networks and Deep Q-Learning</li>
+<li>Policy optimization: Vanilla Policy Gradient, baselines and advantage function, A2C</li>
+<li>Policy optimization: PPO</li>
+<li>Landscape of RL: off-policy and on-policy algorithms, software libraries</li>
+</ul>
+<h3 class="lecture">Lecture 2: Legged locomotion in practice (<a href="https://github.com/idra-lab/where_summer_school/blob/main/slides/friday/afternoon/reinforcement_learning_2_Turrisi.pdf">slides</a>, <a href="https://www.youtube.com/watch?v=YeEDvUaRnSY">video</a>)</h3>
+<ul>
+<li>Environments: training setup, CPU and GPU simulators</li>
+<li>Observations: typical observations for locomotion, learned state estimation</li>
+<li>Reward functions: reward engineering for locomotion, Adversarial Motion Priors (AMP)</li>
+<li>Sim-to-real: sources of the reality gap, classical identification, domain randomization</li>
+<li>Sim-to-real: sampling-based system identification, Rapid Motor Adaptation (RMA)</li>
+<li>Asymmetric PPO</li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="notebooks-title">
+<h2 id="notebooks-title">Notebooks</h2>
+<div class="section-body">
+<ul>
+<li><a href="https://colab.research.google.com/drive/1eUzr4PxFKQZ6eePojQu6mGk4xEWsT66e">Value Iteration on a gridworld</a></li>
+<li><a href="https://colab.research.google.com/drive/1NebH13kYiUXbVtZiWp6icmKIMhcc1O37">Q-Iteration on a gridworld</a></li>
+<li><a href="https://colab.research.google.com/drive/1r3k3lodXcosHg6e5W739k3gB1qgGJgcj">Tabular Q-Learning on a pendulum</a></li>
+<li><a href="https://colab.research.google.com/drive/1rjT5OSU74CMxYTywoB-FVA6y5VnWrJ-q">Vanilla Policy Gradient on a double pendulum</a></li>
+<li><a href="https://colab.research.google.com/drive/1x7JUmOQ3nP-sjZZc3ZMsXejcDGa3kdKz">Policy Gradient with a value baseline (A2C) on a double pendulum</a></li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="software-title">
+<h2 id="software-title">Software</h2>
+<div class="section-body">
+<ul>
+<li><a href="https://github.com/iit-DLSLab/basic-locomotion-isaaclab">basic-locomotion-isaaclab</a>: locomotion environments for quadruped robots in IsaacLab</li>
+<li><a href="https://github.com/iit-DLSLab/sim2real-robot-identification">sim2real-robot-identification</a>: joint calibration routine for sim-to-real transfer of quadrupeds and manipulators</li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="references-title">
+<h2 id="references-title">References</h2>
+<div class="section-body">
+<ul>
+<li>P. Abbeel, <a href="https://www.youtube.com/watch?v=2GwBez0D20A&amp;list=PLwRJQ4m4UJjNymuBM9RdmB3Z9N5-0IlY0">Foundations of Deep RL</a>, video lectures (Lecture 1 is inspired by this series)</li>
+<li>V. Mnih et al., <em>Playing Atari with Deep Reinforcement Learning</em>, 2013</li>
+<li>J. Schulman et al., <em>Proximal Policy Optimization Algorithms</em>, 2017</li>
+<li>X. B. Peng et al., <em>AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control</em>, 2021</li>
+<li>A. Kumar et al., <em>RMA: Rapid Motor Adaptation for Legged Robots</em>, 2021</li>
+<li>N. Rudin et al., <em>Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning</em>, 2022</li>
+</ul>
+</div>
+</section>
+</main>
+</body>
+</html>

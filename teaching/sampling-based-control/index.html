@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sampling-Based Control: syllabus, slides, video and notebooks.">
+  <title>Sampling-Based Control · Giulio Turrisi</title>
+  <link rel="icon" href="/images/favicon-robot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style-diag.css?v=teaching-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="course-header">
+    <h1>Sampling-Based Control</h1>
+    <p class="course-author"><a href="/">Giulio Turrisi</a></p>
+    <p>Dynamic Legged Systems lab<br>
+    Istituto Italiano di Tecnologia</p>
+  </header>
+<main id="main">
+<section aria-labelledby="info-title">
+<h2 id="info-title">General information</h2>
+<div class="section-body">
+<table class="course-info">
+<tr><th scope="row">school</th><td><a href="https://github.com/idra-lab/where_summer_school">International Summer School on Legged Robots 2026</a></td></tr>
+<tr><th scope="row">dates</th><td>23 September 2026</td></tr>
+<tr><th scope="row">e-mail</th><td><a href="mailto:turrisigiulio@gmail.com">turrisigiulio@gmail.com</a></td></tr>
+<tr><th scope="row">recordings</th><td><a href="https://www.youtube.com/playlist?list=PLYP7Cs8QY-gE">YouTube playlist</a></td></tr>
+</table>
+</div>
+</section>
+<section aria-labelledby="objectives-title">
+<h2 id="objectives-title">Objectives</h2>
+<div class="section-body">
+<p>The course introduces sampling-based methods as an alternative to gradient-based optimal control for non-convex and mixed-integer problems. The algorithms are first developed on a simple differential-drive robot, and then applied to the control of legged robots.</p>
+</div>
+</section>
+<section aria-labelledby="syllabus-title">
+<h2 id="syllabus-title">Syllabus</h2>
+<div class="section-body">
+<h3 class="lecture">Lecture: Sampling-based control (<a href="https://github.com/idra-lab/where_summer_school/blob/main/slides/wednesday/afternoon/random_sampling_Turrisi.pdf">slides</a>, <a href="https://www.youtube.com/watch?v=zU-EgFWpMDA">video</a>)</h3>
+<ul>
+<li>Introduction: optimal control recap, convex, non-convex and mixed-integer problems</li>
+<li>Random sampling control: basic algorithm, application to a differential-drive robot</li>
+<li>Practical limitations: sample size and computing on CPU and GPU, warm start, action parametrization with splines</li>
+<li>Cross Entropy Method (CEM)</li>
+<li>Model Predictive Path Integral control (MPPI)</li>
+<li>Model-based control framework for legged robots: state and terrain estimation, gait and foothold generation, MPC, stance and swing control</li>
+<li>Application to legged robots: sampling with simplified models</li>
+<li>Application to legged robots: sampling with full models in MuJoCo, Feedback-MPPI</li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="notebooks-title">
+<h2 id="notebooks-title">Notebooks</h2>
+<div class="section-body">
+<ul>
+<li><a href="https://colab.research.google.com/drive/1TW2pGfWtWyXf6tXc2dVIklyk3xpk0D5F">Random sampling</a></li>
+<li><a href="https://colab.research.google.com/drive/1gZv1jEg23EIUn18GQ9un1deHDPISa8jN">Random sampling with warm start</a></li>
+<li><a href="https://colab.research.google.com/drive/1Ql3Fj9OQLmhgAeC5ckYBoRCQYkXBtp9V">Random sampling with warm start and linear splines</a></li>
+<li><a href="https://colab.research.google.com/drive/1zbQMLud1hslLryBOUlCXaR5JH-EdS5F2">Cross Entropy Method</a></li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="software-title">
+<h2 id="software-title">Software</h2>
+<div class="section-body">
+<ul>
+<li><a href="https://github.com/iit-DLSLab/Quadruped-PyMPC">Quadruped-PyMPC</a>: gradient-based and sampling-based MPC for quadruped robots</li>
+<li><a href="https://github.com/vincekurtz/hydrax">hydrax</a>: sampling-based MPC on GPU with JAX and MuJoCo MJX</li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="references-title">
+<h2 id="references-title">References</h2>
+<div class="section-body">
+<ul>
+<li>G. Williams et al., <em>Aggressive driving with model predictive path integral control</em>, ICRA 2016</li>
+<li>G. Williams et al., <em>Model Predictive Path Integral Control: From Theory to Parallel Computation</em>, 2017</li>
+<li>T. Howell et al., <em>Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo</em>, 2022</li>
+<li>G. Turrisi et al., <em>On the Benefits of GPU Sample-Based Stochastic Predictive Controllers for Legged Locomotion</em>, IROS 2024</li>
+<li>J. Alvarez-Padilla et al., <em>Whole-Body MPPI: Real-Time Whole-Body Control of Legged Robots with Model-Predictive Path Integral Control</em>, ICRA 2025</li>
+<li>T. Belvedere et al., <em>Feedback-MPPI: Fast Sampling-Based MPC via Rollout Differentiation – Adios Low-Level Controllers</em>, RA-L 2026</li>
+</ul>
+</div>
+</section>
+</main>
+</body>
+</html>
